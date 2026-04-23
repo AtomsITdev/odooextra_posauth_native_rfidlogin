@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<!-- License URL : <https://store.webkul.com/license.html/> -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.point_of_sale</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="95"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_interface_section']" position="inside">
+                <setting help="Allow to login PoS by RFID">
+                    <field name="pos_isrfid_enable" readonly="not pos_module_pos_hr"/>
+                </setting>
+                <setting id="rfid_device" string="Order validation" help="Enable POS order validation by RFID">
+                    <field name="pos_enable_ordervalidation_by_rfid" readonly="not pos_module_pos_hr"/>
+                </setting>
+                <setting id="order_validate_without_rfid" string="Manager's Order Validate" help="The manager can validate the POS order without RFID validation.">
+                    <field name="pos_order_validate_without_rfid" readonly="not pos_module_pos_hr and not pos_enable_ordervalidation_by_rfid"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_rfid_config_view_form" model="ir.ui.view">
+        <field name="name">pos.iot.config.form.view</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='other_devices']" position="after">
+                <setting id="rfid_device" string="Enable RFID" help="Allow to login PoS by RFID">
+                    <field name="isrfid_enable" readonly="not module_pos_hr"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

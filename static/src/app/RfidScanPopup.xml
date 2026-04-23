@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<!-- License URL : <https://store.webkul.com/license.html/> -->
+<templates id="template" xml:space="preserve">
+    <t t-name="odooextra_posauth_native_rfidlogin.RfidScanPopup">
+        <Dialog title="'Scan your RFID card'" footer="false"  size="'md'">
+            <main class="body modal-body d-flex align-items-center justify-content-center">
+                <img src="/odooextra_posauth_native_rfidlogin/static/src/img/scan.gif" class="img-fluid"/>
+            </main>
+        </Dialog>
+    </t>
+</templates>
+

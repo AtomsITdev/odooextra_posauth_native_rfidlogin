@@ -1,0 +1,19 @@
+/* Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (https://webkul.com/>)
+See LICENSE file for full copyright and licensing details.
+License URL : <https://store.webkul.com/license.html/>  */
+.rfdi-login{
+    min-width: 180px;
+    min-height: 150px;
+}
+.card {
+    width: 300px;
+    height: 200px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
